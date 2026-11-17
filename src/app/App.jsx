@@ -1,4 +1,5 @@
 
+import { useLocation } from 'react-router'
 import LandingPage from '../pages/LandingPage/LandingPage'
 import Login from '../pages/Login/Login'
 import SignUp from '../pages/SignUp/SignUp'
@@ -28,7 +29,7 @@ function SignupDisabled() {
 }
 
 function App() {
-  const path = window.location.pathname
+  const { pathname: path } = useLocation()
   const { signupMode, loading: signupModeLoading } = useSignupMode()
 
   function renderPage() {
