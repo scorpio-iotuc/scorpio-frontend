@@ -278,7 +278,11 @@ export default function Documentation() {
             <span>
               {t.by}{" "}
               {article.author_indexes
-                .map((index) => core.collaborators[index]?.name)
+                .map(
+                  (id) =>
+                    core.collaborators.find((person) => person.id === id)
+                      ?.name,
+                )
                 .filter(Boolean)
                 .join(", ")}
             </span>

@@ -130,6 +130,10 @@
   width: auto;
 }
 
+
+.auth-card__contact i {
+  font-size: .75rem;
+}
 @media (max-width: 520px) {
   .auth-card {
     width: 100%;

@@ -45,7 +45,7 @@ Documentation pages 0–5 correspond to the source overview and guide pages.
 About Us pages 0–4 hold introductory sections; collaborator `content_page` values
 point to their biography blocks. `core.json` stores localized `role`, `team-role`
 and `nationality`, plus institutional references, photos and optional public
-contact/profile links. `team_groups` determines display order. Nationality and
+contact/profile links. `team_groups` determines display order: `core` renders full profile cards (with the biography block) and `collaborators` renders a compact list. Nationality and
 institution country are distinct. `null` nationality is supported and hidden.
 
 To refresh the documentation and its images:
