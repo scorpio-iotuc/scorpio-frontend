@@ -190,6 +190,7 @@ export default function Documentation() {
         </div>
       </header>
       <div className="docs-layout">
+        {/* Sidebar */}
         <aside className="docs-sidebar">
           <label className="docs-search">
             <span>{t.search}</span>
@@ -262,6 +263,7 @@ export default function Documentation() {
             {t.source} ↗
           </a>
         </aside>
+        {/* Main document */}
         <main className="docs-article" id="docs-content" tabIndex={-1}>
           <div className="docs-meta">
             {/* Last date edited */}
