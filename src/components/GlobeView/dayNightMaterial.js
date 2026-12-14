@@ -150,12 +150,7 @@ function createProceduralEarthTexture({ night = false } = {}) {
   const ctx = canvas.getContext('2d')
   const scaleX = canvas.width / 1024
   const scaleY = canvas.height / 512
-  const ocean = ctx.createLinearGradient(0, 0, 0, canvas.height)
-
-  ocean.addColorStop(0, night ? '#061225' : '#0b3f82')
-  ocean.addColorStop(0.5, night ? '#071b33' : '#0d5fa8')
-  ocean.addColorStop(1, night ? '#020817' : '#082f63')
-  ctx.fillStyle = ocean
+  ctx.fillStyle = night ? '#071b33' : '#0d5fa8'
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
   ctx.fillStyle = night ? 'rgba(31, 79, 70, 0.6)' : '#2f7d4f'

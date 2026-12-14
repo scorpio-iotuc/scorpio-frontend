@@ -2,13 +2,7 @@
 .dashboard-page {
   min-height: 100svh;
   color: #e2e8f0;
-  background:
-    radial-gradient(
-      circle at 50% -10%,
-      rgba(59, 130, 246, 0.16),
-      transparent 32%
-    ),
-    #020617;
+  background: #020617;
 }
 
 .dashboard-topbar {
@@ -36,11 +30,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  background: linear-gradient(
-    135deg,
-    rgba(59, 130, 246, 0.78),
-    rgba(34, 211, 238, 0.36)
-  );
+  background: rgba(59, 130, 246, 0.6);
   border: 1px solid rgba(34, 211, 238, 0.72);
   border-radius: 8px;
 }

@@ -54,6 +54,7 @@ export default function Documentation() {
   const t = labels[language];
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("page-0");
+  const [expandedPage, setExpandedPage] = useState(null);
   const blocks = content[language].articles_content;
   const pages = useMemo(() => {
     const groups = [];
@@ -204,33 +205,53 @@ export default function Documentation() {
           <nav aria-label={t.contents}>
             <p className="docs-nav-label">{t.contents}</p>
             {filtered.length === 0 && <p role="status">{t.empty}</p>}
-            {filtered.map((page) => (
-              <div className="docs-nav-group" key={page.number}>
-                <a
-                  className="docs-page-link"
-                  aria-current={
-                    active === `page-${page.number}` ? "location" : undefined
-                  }
-                  href={`#page-${page.number}`}
-                >
-                  {page.blocks.find((block) => block.type === "h1")?.content}
-                </a>
-                {page.blocks
-                  .filter((block) => block.type === "h2" || block.type === "h3")
-                  .map((block) => (
-                    <a
-                      className={`docs-section-link docs-section-link--${block.type}`}
-                      aria-current={
-                        active === block.id ? "location" : undefined
+            {filtered.map((page) => {
+              const sections = page.blocks.filter(
+                (block) => block.type === "h2" || block.type === "h3",
+              );
+              const isOpen = expandedPage === page.number;
+              const submenuId = `docs-nav-subcontent-${page.number}`;
+              return (
+                <div className="docs-nav-group" key={page.number}>
+                  <a
+                    className={`docs-page-link${sections.length ? " docs-page-link--expandable" : ""}`}
+                    aria-current={
+                      active === `page-${page.number}` ? "location" : undefined
+                    }
+                    aria-expanded={sections.length ? isOpen : undefined}
+                    aria-controls={sections.length ? submenuId : undefined}
+                    href={`#page-${page.number}`}
+                    onClick={() => {
+                      if (sections.length) {
+                        setExpandedPage(isOpen ? null : page.number);
                       }
-                      key={block.id}
-                      href={`#${block.id}`}
+                    }}
+                  >
+                    {page.blocks.find((block) => block.type === "h1")?.content}
+                  </a>
+                  {sections.length > 0 && (
+                    <div
+                      className="docs-nav-subcontent"
+                      id={submenuId}
+                      hidden={!isOpen}
                     >
-                      {block.content}
-                    </a>
-                  ))}
-              </div>
-            ))}
+                      {sections.map((block) => (
+                        <a
+                          className={`docs-section-link docs-section-link--${block.type}`}
+                          aria-current={
+                            active === block.id ? "location" : undefined
+                          }
+                          key={block.id}
+                          href={`#${block.id}`}
+                        >
+                          {block.content}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
           <a
             className="docs-source"
