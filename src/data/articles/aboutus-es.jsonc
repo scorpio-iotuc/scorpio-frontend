@@ -86,12 +86,12 @@
     {
       "page_num": 10,
       "type": "text",
-      "content": "Desarrolló la infraestructura edge-to-cloud para almacenar paquetes localmente, sincronizarlos y visualizarlos en la web. Actual mantenedor de SCORPIO."
+      "content": "Desarrollador y mantenedor de la plataforma edge-to-cloud."
     },
     {
       "page_num": 11,
       "type": "text",
-      "content": "Dirige IoT-UC y la orientación científica de SCORPIO, conectando mediciones experimentales, modelado del canal inalámbrico y simulación."
+      "content": "Dirige IoT-UC y la orientación científica del proyecto."
     },
     {
       "page_num": 12,
@@ -111,12 +111,12 @@
     {
       "page_num": 15,
       "type": "text",
-      "content": "Colidera la ingeniería de la infraestructura experimental de recepción, incluyendo Raspberry Pi y SDR, decodificación LoRa y pruebas de recepción."
+      "content": "Colidera el desarrollo y la experimentación de SCORPIO."
     },
     {
       "page_num": 16,
       "type": "text",
-      "content": "Colidera la implementación de la estación y las pruebas experimentales, integrando hardware y herramientas de procesamiento de señales para la recepción LoRa."
+      "content": "Colidera el desarrollo y la experimentación de SCORPIO."
     },
     {
       "page_num": 17,

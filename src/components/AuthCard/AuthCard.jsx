@@ -17,6 +17,11 @@ export default function AuthCard({ children}) {
       </div>
       {children}
       <a href='/'>Home</a>
+      <div className='auth-card__contact'>
+        <i>If you want to create a new account and install your ground-station, please contact us </i>
+        <a href="https://www.linkedin.com/company/iot-uc/">Iot-UC Lab</a>
+        
+      </div>
       <div className="auth-card__hosted-by">
         <span>Powered by</span>
         <a href="https://cpsrtc.cl" target="_blank" rel="noopener noreferrer" aria-label="CPS-RTC">

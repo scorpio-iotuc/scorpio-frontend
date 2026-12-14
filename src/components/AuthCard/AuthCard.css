@@ -4,9 +4,7 @@
   padding: 28px;
   overflow: hidden;
   color: #e2e8f0;
-  background:
-    linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(8, 15, 31, 0.86)),
-    radial-gradient(circle at top right, rgba(34, 211, 238, 0.14), transparent 34%);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(36, 59, 103, 0.92);
   border-radius: 8px;
   backdrop-filter: blur(20px);
@@ -17,15 +15,6 @@
   padding-top: 2rem;
   font-size: .8em;
   color: rgba(38, 138, 226, 0.638);
-}
-
-.auth-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, black, transparent 72%);
 }
 
 .auth-card__signal {
@@ -58,9 +47,7 @@
   width: 64px;
   aspect-ratio: 1;
   color: #e2e8f0;
-  background:
-    radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 62%),
-    linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(34, 211, 238, 0.12));
+  background: rgba(59, 130, 246, 0.18);
   border: 1px solid rgba(34, 211, 238, 0.42);
   border-radius: 8px;
   box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
@@ -143,6 +130,10 @@
   width: auto;
 }
 
+
+.auth-card__contact i {
+  font-size: .75rem;
+}
 @media (max-width: 520px) {
   .auth-card {
     width: 100%;

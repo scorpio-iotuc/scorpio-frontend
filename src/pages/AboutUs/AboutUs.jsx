@@ -202,11 +202,67 @@ export default function AboutUs() {
                 aria-labelledby={`team-${group.path}`}
               >
                 <h3 id={`team-${group.path}`}>{group.name[language]}</h3>
-                <div className="about-people">
+                {group.description && (
+                  <p className="about-team-description">
+                    {group.description[language]}
+                  </p>
+                )}
+                {group.path !== "core" ? (
+                  <ul className="about-collaborators">
+                    {core.collaborators
+                      .filter((person) => person.team_group === group.path)
+                      .map((person) => {
+                        const institution =
+                          core.institutions[person.institution];
+                        return (
+                          <li className="about-collaborator" key={person.id}>
+                            <img
+                              src={person.image}
+                              alt=""
+                              width="40"
+                              height="40"
+                              loading="lazy"
+                            />
+                            <div>
+                              <h4>
+                                {person.profile ? (
+                                  <a
+                                    href={person.profile}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {person.name}
+                                  </a>
+                                ) : (
+                                  person.name
+                                )}
+                              </h4>
+                              <p>{person["team-role"][language]}</p>
+                            </div>
+                            <a
+                              className="about-collaborator-institution"
+                              href={institution.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              title={institution.name}
+                            >
+                              {institution.short_name}
+                            </a>
+                          </li>
+                        );
+                      })}
+                  </ul>
+                ) : (
+                <div className="about-people about-people-core">
                   {core.collaborators
                     .filter((person) => person.team_group === group.path)
                     .map((person) => {
                       const institution = core.institutions[person.institution];
+                      const bio = blocks.find(
+                        (block) =>
+                          block.page_num === person.content_page &&
+                          block.type === "text",
+                      )?.content;
                       return (
                         <article className="about-person" key={person.id}>
                           <div className="about-person-top">
@@ -250,6 +306,7 @@ export default function AboutUs() {
                           <p className="about-person-role">
                             {person.role[language]}
                           </p>
+                          {bio && <p className="about-person-bio">{bio}</p>}
                           <p className="about-person-institution">
                             {institution.name}
                             <br />
@@ -279,6 +336,7 @@ export default function AboutUs() {
                       );
                     })}
                 </div>
+                )}
               </section>
             ))}
           </section>

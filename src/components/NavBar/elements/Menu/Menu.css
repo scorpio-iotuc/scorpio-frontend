@@ -12,11 +12,7 @@
 
     color: #e2e8f0;
 
-    background:
-        linear-gradient(180deg,
-            rgba(15, 23, 42, 0.92),
-            rgba(2, 6, 23, 0.88)),
-        rgba(15, 23, 42, 0.78);
+    background: rgba(2, 6, 23, 0.94);
 
     border-left: 1px solid rgba(51, 65, 85, 0.92);
 
